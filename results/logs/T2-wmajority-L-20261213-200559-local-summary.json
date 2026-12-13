@@ -1,0 +1,35 @@
+{
+  "label": "T2 w:majority local",
+  "tag": "T2-wmajority-L-20261213-200559-local",
+  "attempts": 4620,
+  "acknowledged": 3368,
+  "errors": 1252,
+  "stored": 3368,
+  "acknowledged_lost": 0,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 52.64,
+  "pause_from_s": 10.445,
+  "pause_to_s": 63.085,
+  "last_ack_s": 75.006,
+  "error_kinds": {
+    "WTimeoutError": 2,
+    "WriteConcernError": 2,
+    "ServerSelectionTimeoutError": 7,
+    "NotPrimaryError": 1241
+  },
+  "lost_examples": [],
+  "before_fault": {
+    "acknowledged": 1716,
+    "survived": 1716
+  },
+  "during_fault": {
+    "acknowledged": 0,
+    "survived": 0
+  },
+  "after_fault": {
+    "acknowledged": 1652,
+    "survived": 1652
+  },
+  "fault_from_s": 10.514,
+  "fault_to_s": 51.367
+}

@@ -1,0 +1,20 @@
+ Container riphah-cluster-bench-run-012077ab3b95 Creating 
+ Container riphah-cluster-bench-run-012077ab3b95 Created 
+cluster  clients= 1 run=1    387.4 ops/s avg=   2.57 ms p95=   5.89 ms errors=0 loadgen_cpu=0.2
+cluster  clients= 1 run=2    390.0 ops/s avg=   2.55 ms p95=   5.78 ms errors=0 loadgen_cpu=0.19
+cluster  clients= 1 run=3    394.4 ops/s avg=   2.52 ms p95=    5.7 ms errors=0 loadgen_cpu=0.19
+cluster  clients= 4 run=1    549.9 ops/s avg=   7.24 ms p95=  18.41 ms errors=0 loadgen_cpu=0.3
+cluster  clients= 4 run=2    580.3 ops/s avg=   6.87 ms p95=   17.4 ms errors=0 loadgen_cpu=0.3
+cluster  clients= 4 run=3    576.4 ops/s avg=   6.91 ms p95=  17.37 ms errors=0 loadgen_cpu=0.3
+cluster  clients= 8 run=1    613.7 ops/s avg=  12.97 ms p95=  30.57 ms errors=0 loadgen_cpu=0.33
+cluster  clients= 8 run=2    661.3 ops/s avg=  12.04 ms p95=  28.03 ms errors=0 loadgen_cpu=0.33
+cluster  clients= 8 run=3    647.9 ops/s avg=  12.29 ms p95=  28.78 ms errors=0 loadgen_cpu=0.33
+cluster  clients=16 run=1    664.4 ops/s avg=  23.95 ms p95=  54.65 ms errors=0 loadgen_cpu=0.36
+cluster  clients=16 run=2    682.9 ops/s avg=  23.29 ms p95=  53.25 ms errors=0 loadgen_cpu=0.36
+cluster  clients=16 run=3    664.0 ops/s avg=  23.96 ms p95=  54.68 ms errors=0 loadgen_cpu=0.36
+
+clients  ops/s   avg ms   p95 ms
+      1   390.0     2.55     5.78
+      4   576.4     6.91    17.37
+      8   647.9    12.29    28.78
+     16   664.4    23.95    54.65

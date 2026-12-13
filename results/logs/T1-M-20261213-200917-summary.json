@@ -1,0 +1,16 @@
+{
+  "label": "T1 shard M",
+  "tag": "T1-M-20261213-200917",
+  "attempts": 18365,
+  "acknowledged": 18365,
+  "errors": 0,
+  "stored": 18365,
+  "acknowledged_lost": 0,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 10.177,
+  "pause_from_s": 15.043,
+  "pause_to_s": 25.22,
+  "last_ack_s": 60.002,
+  "error_kinds": {},
+  "lost_examples": []
+}

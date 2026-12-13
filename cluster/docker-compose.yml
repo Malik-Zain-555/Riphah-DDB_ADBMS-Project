@@ -1,0 +1,91 @@
+# Deliverable 2/3 - distributed MongoDB for Riphah: 18 processes.
+#   3 campus shards x 3 members (rsM, rsL, rsF)      9
+#   config server replica set, one per campus         3
+#   reference-data replica set rsRef (courses,
+#     faculty_public), one member per campus           3
+#   one mongos router per campus                       3
+#
+#   cd cluster
+#   docker compose up -d --build          # starts everything; "init" configures it once
+#   docker compose logs -f init           # wait for "CLUSTER READY"
+#   docker compose run --rm bench python3 generate.py --target cluster --uri mongodb://router-m:27017
+#   docker compose run --rm bench python3 run_bench.py --target cluster
+name: riphah-cluster
+
+x-mongo: &mongo
+  image: ${MONGO_IMAGE:-mongo:7.0}
+  restart: "no"
+
+# every mongod gets a small 0.25 GB cache: 18 processes share one laptop
+x-shard: &shard
+  <<: *mongo
+
+services:
+  # ---------------- Main campus (M) ----------------
+  m1: {<<: *shard, container_name: m1, hostname: m1, command: [mongod, --shardsvr, --replSet, rsM, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  m2: {<<: *shard, container_name: m2, hostname: m2, command: [mongod, --shardsvr, --replSet, rsM, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  m3: {<<: *shard, container_name: m3, hostname: m3, command: [mongod, --shardsvr, --replSet, rsM, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  # ---------------- Lahore campus (L) ----------------
+  l1: {<<: *shard, container_name: l1, hostname: l1, command: [mongod, --shardsvr, --replSet, rsL, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  l2: {<<: *shard, container_name: l2, hostname: l2, command: [mongod, --shardsvr, --replSet, rsL, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  l3: {<<: *shard, container_name: l3, hostname: l3, command: [mongod, --shardsvr, --replSet, rsL, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  # ---------------- Faisalabad campus (F) ----------------
+  f1: {<<: *shard, container_name: f1, hostname: f1, command: [mongod, --shardsvr, --replSet, rsF, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  f2: {<<: *shard, container_name: f2, hostname: f2, command: [mongod, --shardsvr, --replSet, rsF, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  f3: {<<: *shard, container_name: f3, hostname: f3, command: [mongod, --shardsvr, --replSet, rsF, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+
+  # ---------------- reference data: one member per campus ----------------
+  ref-m: {<<: *shard, container_name: ref-m, hostname: ref-m, command: [mongod, --shardsvr, --replSet, rsRef, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  ref-l: {<<: *shard, container_name: ref-l, hostname: ref-l, command: [mongod, --shardsvr, --replSet, rsRef, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  ref-f: {<<: *shard, container_name: ref-f, hostname: ref-f, command: [mongod, --shardsvr, --replSet, rsRef, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+
+  # ---------------- config servers: one per campus ----------------
+  cfg-m: {<<: *mongo, container_name: cfg-m, hostname: cfg-m, command: [mongod, --configsvr, --replSet, cfgRS, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  cfg-l: {<<: *mongo, container_name: cfg-l, hostname: cfg-l, command: [mongod, --configsvr, --replSet, cfgRS, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+  cfg-f: {<<: *mongo, container_name: cfg-f, hostname: cfg-f, command: [mongod, --configsvr, --replSet, cfgRS, --port, "27017", --bind_ip_all, --dbpath, /data/db, --wiredTigerCacheSizeGB, "0.25"]}
+
+  # ---------------- routers: one per campus ----------------
+  router-m:
+    <<: *mongo
+    container_name: router-m
+    hostname: router-m
+    command: [mongos, --configdb, "cfgRS/cfg-m:27017,cfg-l:27017,cfg-f:27017", --port, "27017", --bind_ip_all]
+    ports: ["27017:27017"]
+    depends_on: [cfg-m, cfg-l, cfg-f]
+  router-l:
+    <<: *mongo
+    container_name: router-l
+    hostname: router-l
+    command: [mongos, --configdb, "cfgRS/cfg-m:27017,cfg-l:27017,cfg-f:27017", --port, "27017", --bind_ip_all]
+    ports: ["27018:27017"]
+    depends_on: [cfg-m, cfg-l, cfg-f]
+  router-f:
+    <<: *mongo
+    container_name: router-f
+    hostname: router-f
+    command: [mongos, --configdb, "cfgRS/cfg-m:27017,cfg-l:27017,cfg-f:27017", --port, "27017", --bind_ip_all]
+    ports: ["27019:27017"]
+    depends_on: [cfg-m, cfg-l, cfg-f]
+
+  # ---------------- one-shot initialiser (idempotent) ----------------
+  init:
+    build:
+      context: ../bench
+      args:
+        BENCH_BASE: ${BENCH_BASE:-python:3.12-slim}
+    image: riphah-bench
+    container_name: init
+    command: [python3, -u, init_cluster.py]
+    restart: "no"
+    depends_on: [m1, m2, m3, l1, l2, l3, f1, f2, f3, ref-m, ref-l, ref-f, router-m, router-l, router-f]
+
+  # ---------------- load generator / test client ----------------
+  bench:
+    image: riphah-bench
+    volumes:
+      - ../results:/results
+    profiles: ["tools"]
+
+networks:
+  default:
+    name: riphah-net

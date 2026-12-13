@@ -1,0 +1,5 @@
+clients,baseline_ops_s,cluster_ops_s,cluster_vs_baseline_pct,baseline_avg_ms,cluster_avg_ms,baseline_p95_ms,cluster_p95_ms,baseline_read_p95_ms,cluster_read_p95_ms,read_p95_ratio,baseline_reg_p95_ms,cluster_reg_p95_ms
+1,1118.9,390.0,34.9,0.89,2.55,1.95,5.78,2.0,4.62,2.31,1.35,8.05
+4,2420.0,576.4,23.8,1.64,6.91,3.32,17.37,3.37,12.88,3.82,2.95,24.62
+8,2515.3,647.9,25.8,3.17,12.29,6.25,28.78,6.38,24.48,3.84,5.22,39.12
+16,2439.5,664.4,27.2,6.55,23.95,12.59,54.65,12.9,53.48,4.15,9.96,58.37

@@ -1,0 +1,21 @@
+ Container baseline-mongo Running 
+ Container riphah-baseline-bench-run-f8849a5e0f83 Creating 
+ Container riphah-baseline-bench-run-f8849a5e0f83 Created 
+baseline clients= 1 run=1   1134.2 ops/s avg=   0.87 ms p95=   1.94 ms errors=0 loadgen_cpu=0.41
+baseline clients= 1 run=2   1022.2 ops/s avg=   0.97 ms p95=   2.09 ms errors=0 loadgen_cpu=0.39
+baseline clients= 1 run=3   1118.9 ops/s avg=   0.89 ms p95=   1.95 ms errors=0 loadgen_cpu=0.41
+baseline clients= 4 run=1   2445.3 ops/s avg=   1.63 ms p95=   3.33 ms errors=0 loadgen_cpu=0.89
+baseline clients= 4 run=2   2395.2 ops/s avg=   1.66 ms p95=   3.43 ms errors=0 loadgen_cpu=0.91
+baseline clients= 4 run=3   2420.0 ops/s avg=   1.64 ms p95=   3.32 ms errors=0 loadgen_cpu=0.89
+baseline clients= 8 run=1   2515.3 ops/s avg=   3.17 ms p95=   6.25 ms errors=0 loadgen_cpu=0.92
+baseline clients= 8 run=2   2552.3 ops/s avg=   3.12 ms p95=   6.13 ms errors=0 loadgen_cpu=0.92
+baseline clients= 8 run=3   2507.2 ops/s avg=   3.18 ms p95=   6.14 ms errors=0 loadgen_cpu=0.92
+baseline clients=16 run=1   2544.8 ops/s avg=   6.28 ms p95=  11.87 ms errors=0 loadgen_cpu=0.94
+baseline clients=16 run=2   2439.5 ops/s avg=   6.55 ms p95=  12.59 ms errors=0 loadgen_cpu=0.94
+baseline clients=16 run=3   2429.9 ops/s avg=   6.57 ms p95=   12.5 ms errors=0 loadgen_cpu=0.94
+
+clients  ops/s   avg ms   p95 ms
+      1  1118.9     0.89     1.95
+      4  2420.0     1.64     3.32
+      8  2515.3     3.17     6.25
+     16  2439.5     6.55    12.59

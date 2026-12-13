@@ -1,0 +1,22 @@
+{
+  "label": "T2 w:1 local",
+  "tag": "T2-w1-L-20261213-200112-local",
+  "attempts": 19564,
+  "acknowledged": 17506,
+  "errors": 2058,
+  "stored": 4888,
+  "acknowledged_lost": 12618,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 55.302,
+  "pause_from_s": 19.682,
+  "pause_to_s": 74.984,
+  "last_ack_s": 19.682,
+  "error_kinds": {
+    "NotPrimaryError": 2058
+  },
+  "lost_examples": [
+    "T2-w1-L-20261213-200112-local-0-002414",
+    "T2-w1-L-20261213-200112-local-0-002415",
+    "T2-w1-L-20261213-200112-local-0-002416"
+  ]
+}

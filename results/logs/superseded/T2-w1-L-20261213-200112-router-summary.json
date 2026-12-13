@@ -1,0 +1,15 @@
+{
+  "label": "T2 w:1 router",
+  "tag": "T2-w1-L-20261213-200112-router",
+  "attempts": 37092,
+  "acknowledged": 37092,
+  "errors": 0,
+  "stored": 37092,
+  "acknowledged_lost": 0,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 10.603,
+  "pause_from_s": 9.696,
+  "pause_to_s": 20.299,
+  "error_kinds": {},
+  "lost_examples": []
+}

@@ -1,0 +1,32 @@
+{
+  "label": "T2 w:1 router",
+  "tag": "T2-w1-L-20261213-200357-router",
+  "attempts": 36813,
+  "acknowledged": 36813,
+  "errors": 0,
+  "stored": 36812,
+  "acknowledged_lost": 1,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 11.36,
+  "pause_from_s": 9.674,
+  "pause_to_s": 21.034,
+  "last_ack_s": 75.003,
+  "error_kinds": {},
+  "lost_examples": [
+    "T2-w1-L-20261213-200357-router-1-002003"
+  ],
+  "before_fault": {
+    "acknowledged": 3964,
+    "survived": 3963
+  },
+  "during_fault": {
+    "acknowledged": 21194,
+    "survived": 21194
+  },
+  "after_fault": {
+    "acknowledged": 11655,
+    "survived": 11655
+  },
+  "fault_from_s": 9.742,
+  "fault_to_s": 54.705
+}

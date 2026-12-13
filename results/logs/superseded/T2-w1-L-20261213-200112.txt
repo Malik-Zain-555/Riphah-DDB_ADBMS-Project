@@ -1,0 +1,60 @@
+== T2 network partition | write concern w:1 | shard L | tag T2-w1-L-20261213-200112
+[20:01:13] primary to isolate: l1
+l1:27017     PRIMARY    health=1
+l2:27017     SECONDARY  health=1
+l3:27017     SECONDARY  health=1
+ Container t2-router Creating 
+ Container t2-router Created 
+[20:01:15] writers started (75 s)
+[20:01:25] >>> docker network disconnect riphah-net l1
+[20:01:37] during partition, l1 says:
+isWritablePrimary = false
+[20:01:40] majority side:
+l2:27017 isWritablePrimary = true
+l3:27017 isWritablePrimary = false
+[20:02:11] >>> docker network connect riphah-net l1   (isolated for 35 s)
+writer T2-w1-L-20261213-200112-local: attempts=19564 acknowledged=17506 errors=2058
+writer T2-w1-L-20261213-200112-router: attempts=37092 acknowledged=37092 errors=0
+[20:02:31] waiting 20 s for rollback / catch-up ...
+l1:27017     PRIMARY    health=1
+l2:27017     SECONDARY  health=1
+l3:27017     SECONDARY  health=1
+--- local writer (minority side, talks to the isolated primary)
+ Container riphah-cluster-bench-run-0f059e9ad208 Creating 
+ Container riphah-cluster-bench-run-0f059e9ad208 Created 
+  label                      T2 w:1 local
+  tag                        T2-w1-L-20261213-200112-local
+  attempts                   19564
+  acknowledged               17506
+  errors                     2058
+  stored                     4888
+  acknowledged_lost          12618
+  stored_not_acknowledged    0
+  longest_pause_s            0.966
+  pause_from_s               15.657
+  pause_to_s                 16.623
+  error_kinds                {'NotPrimaryError': 2058}
+  lost_examples              ['T2-w1-L-20261213-200112-local-0-002414', 'T2-w1-L-20261213-200112-local-0-002415', 'T2-w1-L-20261213-200112-local-0-002416', 'T2-w1-L-20261213-200112-local-0-002417', 'T2-w1-L-20261213-200112-local-0-002418']
+--- router writer (majority side)
+ Container riphah-cluster-bench-run-47b3324afac7 Creating 
+ Container riphah-cluster-bench-run-47b3324afac7 Created 
+  label                      T2 w:1 router
+  tag                        T2-w1-L-20261213-200112-router
+  attempts                   37092
+  acknowledged               37092
+  errors                     0
+  stored                     37092
+  acknowledged_lost          0
+  stored_not_acknowledged    0
+  longest_pause_s            10.603
+  pause_from_s               9.696
+  pause_to_s                 20.299
+  error_kinds                {}
+  lost_examples              []
+[20:02:54] rollback files on l1 (MongoDB keeps rolled-back documents here):
+/data/db/rollback:
+624240d7-4f65-4cfe-9559-b06508b821ea
+
+/data/db/rollback/624240d7-4f65-4cfe-9559-b06508b821ea:
+removed.2026-12-13T15-02-12.0.bson
+== log: /home/claude/riphah-ddb-mongo/results/logs/T2-w1-L-20261213-200112.txt

@@ -1,0 +1,36 @@
+{
+  "label": "T2 w:1 local",
+  "tag": "T2-w1-L-20261213-200357-local",
+  "attempts": 18908,
+  "acknowledged": 16853,
+  "errors": 2055,
+  "stored": 4654,
+  "acknowledged_lost": 12199,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 55.122,
+  "pause_from_s": 19.862,
+  "pause_to_s": 74.984,
+  "last_ack_s": 19.862,
+  "error_kinds": {
+    "NotPrimaryError": 2055
+  },
+  "lost_examples": [
+    "T2-w1-L-20261213-200357-local-0-002341",
+    "T2-w1-L-20261213-200357-local-0-002342",
+    "T2-w1-L-20261213-200357-local-0-002343"
+  ],
+  "before_fault": {
+    "acknowledged": 4728,
+    "survived": 4654
+  },
+  "during_fault": {
+    "acknowledged": 12125,
+    "survived": 0
+  },
+  "after_fault": {
+    "acknowledged": 0,
+    "survived": 0
+  },
+  "fault_from_s": 10.573,
+  "fault_to_s": 55.536
+}

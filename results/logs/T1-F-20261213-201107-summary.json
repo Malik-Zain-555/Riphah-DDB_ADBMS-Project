@@ -1,0 +1,16 @@
+{
+  "label": "T1 shard F",
+  "tag": "T1-F-20261213-201107",
+  "attempts": 18351,
+  "acknowledged": 18351,
+  "errors": 0,
+  "stored": 18351,
+  "acknowledged_lost": 0,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 10.413,
+  "pause_from_s": 15.057,
+  "pause_to_s": 25.47,
+  "last_ack_s": 60.008,
+  "error_kinds": {},
+  "lost_examples": []
+}

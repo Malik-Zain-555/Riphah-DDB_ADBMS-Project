@@ -1,0 +1,14 @@
+== T4 router single point of failure | tag T4-router-20261213-200809
+ Container t4-a Creating 
+ Container t4-a Created 
+ Container t4-b Creating 
+ Container t4-b Created 
+[20:08:20] >>> docker compose kill router-l
+ Container router-l Killing 
+ Container router-l Killed 
+[20:08:40] >>> docker compose start router-l
+ Container router-l Starting 
+ Container router-l Started 
+probe single-router    attempts=245 ok=231 failed=14 longest_outage_s=22.1
+probe two-routers      attempts=449 ok=449 failed=0 longest_outage_s=0.1
+== log: /home/claude/riphah-ddb-mongo/results/logs/T4-router-20261213-200809.txt

@@ -1,0 +1,30 @@
+{
+  "label": "T2 w:majority router",
+  "tag": "T2-wmajority-L-20261213-200559-router",
+  "attempts": 13844,
+  "acknowledged": 13844,
+  "errors": 0,
+  "stored": 13844,
+  "acknowledged_lost": 0,
+  "stored_not_acknowledged": 0,
+  "longest_pause_s": 10.907,
+  "pause_from_s": 9.786,
+  "pause_to_s": 20.692,
+  "last_ack_s": 75.005,
+  "error_kinds": {},
+  "lost_examples": [],
+  "before_fault": {
+    "acknowledged": 1556,
+    "survived": 1556
+  },
+  "during_fault": {
+    "acknowledged": 8137,
+    "survived": 8137
+  },
+  "after_fault": {
+    "acknowledged": 4151,
+    "survived": 4151
+  },
+  "fault_from_s": 9.854,
+  "fault_to_s": 50.707
+}

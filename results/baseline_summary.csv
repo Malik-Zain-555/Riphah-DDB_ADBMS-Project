@@ -1,0 +1,5 @@
+target,clients,throughput_ops_s,avg_ms,p95_ms,read_p95_ms,reg_p95_ms,errors,loadgen_cpu_cores,throughput_min,throughput_max
+baseline,1,1118.9,0.89,1.95,2.0,1.35,0,0.41,1022.2,1134.2
+baseline,4,2420.0,1.64,3.32,3.37,2.95,0,0.89,2395.2,2445.3
+baseline,8,2515.3,3.17,6.25,6.38,5.22,0,0.92,2507.2,2552.3
+baseline,16,2439.5,6.55,12.59,12.9,9.96,0,0.94,2429.9,2544.8

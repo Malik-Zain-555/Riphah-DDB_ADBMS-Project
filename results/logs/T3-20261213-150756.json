@@ -1,0 +1,768 @@
+[
+ {
+  "rule": "A never double-registered",
+  "mode": "unsafe",
+  "clients": 16,
+  "rounds": 30,
+  "rounds_violated": 30,
+  "max_copies_of_one_registration": 16,
+  "detail": [
+   {
+    "round": 0,
+    "registered_ok": 16,
+    "stored": 16
+   },
+   {
+    "round": 1,
+    "registered_ok": 14,
+    "stored": 14
+   },
+   {
+    "round": 2,
+    "registered_ok": 4,
+    "stored": 4
+   },
+   {
+    "round": 3,
+    "registered_ok": 10,
+    "stored": 10
+   },
+   {
+    "round": 4,
+    "registered_ok": 14,
+    "stored": 14
+   },
+   {
+    "round": 5,
+    "registered_ok": 15,
+    "stored": 15
+   },
+   {
+    "round": 6,
+    "registered_ok": 15,
+    "stored": 15
+   },
+   {
+    "round": 7,
+    "registered_ok": 14,
+    "stored": 14
+   },
+   {
+    "round": 8,
+    "registered_ok": 10,
+    "stored": 10
+   },
+   {
+    "round": 9,
+    "registered_ok": 11,
+    "stored": 11
+   },
+   {
+    "round": 10,
+    "registered_ok": 16,
+    "stored": 16
+   },
+   {
+    "round": 11,
+    "registered_ok": 16,
+    "stored": 16
+   },
+   {
+    "round": 12,
+    "registered_ok": 12,
+    "stored": 12
+   },
+   {
+    "round": 13,
+    "registered_ok": 9,
+    "stored": 9
+   },
+   {
+    "round": 14,
+    "registered_ok": 14,
+    "stored": 14
+   },
+   {
+    "round": 15,
+    "registered_ok": 15,
+    "stored": 15
+   },
+   {
+    "round": 16,
+    "registered_ok": 12,
+    "stored": 12
+   },
+   {
+    "round": 17,
+    "registered_ok": 8,
+    "stored": 8
+   },
+   {
+    "round": 18,
+    "registered_ok": 14,
+    "stored": 14
+   },
+   {
+    "round": 19,
+    "registered_ok": 9,
+    "stored": 9
+   },
+   {
+    "round": 20,
+    "registered_ok": 12,
+    "stored": 12
+   },
+   {
+    "round": 21,
+    "registered_ok": 11,
+    "stored": 11
+   },
+   {
+    "round": 22,
+    "registered_ok": 12,
+    "stored": 12
+   },
+   {
+    "round": 23,
+    "registered_ok": 8,
+    "stored": 8
+   },
+   {
+    "round": 24,
+    "registered_ok": 10,
+    "stored": 10
+   },
+   {
+    "round": 25,
+    "registered_ok": 11,
+    "stored": 11
+   },
+   {
+    "round": 26,
+    "registered_ok": 10,
+    "stored": 10
+   },
+   {
+    "round": 27,
+    "registered_ok": 15,
+    "stored": 15
+   },
+   {
+    "round": 28,
+    "registered_ok": 10,
+    "stored": 10
+   },
+   {
+    "round": 29,
+    "registered_ok": 16,
+    "stored": 16
+   }
+  ],
+  "think_ms": 0.0
+ },
+ {
+  "rule": "A never double-registered",
+  "mode": "safe",
+  "clients": 16,
+  "rounds": 30,
+  "rounds_violated": 0,
+  "max_copies_of_one_registration": 1,
+  "detail": [
+   {
+    "round": 0,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 1,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 2,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 3,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 4,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 5,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 6,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 7,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 8,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 9,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 10,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 11,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 12,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 13,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 14,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 15,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 16,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 17,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 18,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 19,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 20,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 21,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 22,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 23,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 24,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 25,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 26,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 27,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 28,
+    "registered_ok": 1,
+    "stored": 1
+   },
+   {
+    "round": 29,
+    "registered_ok": 1,
+    "stored": 1
+   }
+  ],
+  "think_ms": 0.0
+ },
+ {
+  "rule": "B section never oversold",
+  "mode": "unsafe",
+  "clients": 16,
+  "rounds": 30,
+  "seats_per_section": 3,
+  "rounds_oversold": 30,
+  "max_enrolled": 16,
+  "detail": [
+   {
+    "round": 0,
+    "seats": 3,
+    "students_enrolled": 15,
+    "final_seats_value": 0,
+    "got_seat": 15
+   },
+   {
+    "round": 1,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 2,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 3,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 4,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 5,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 6,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 7,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 8,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 9,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 10,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 11,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 12,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 13,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 14,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 15,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 16,
+    "seats": 3,
+    "students_enrolled": 15,
+    "final_seats_value": 1,
+    "got_seat": 15
+   },
+   {
+    "round": 17,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 0,
+    "got_seat": 16
+   },
+   {
+    "round": 18,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 19,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 0,
+    "got_seat": 16
+   },
+   {
+    "round": 20,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 21,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 22,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 23,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 24,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 25,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 26,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 27,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 1,
+    "got_seat": 16
+   },
+   {
+    "round": 28,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   },
+   {
+    "round": 29,
+    "seats": 3,
+    "students_enrolled": 16,
+    "final_seats_value": 2,
+    "got_seat": 16
+   }
+  ],
+  "think_ms": 0.0
+ },
+ {
+  "rule": "B section never oversold",
+  "mode": "safe",
+  "clients": 16,
+  "rounds": 30,
+  "seats_per_section": 3,
+  "rounds_oversold": 0,
+  "max_enrolled": 3,
+  "detail": [
+   {
+    "round": 0,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 1,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 2,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 3,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 4,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 5,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 6,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 7,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 8,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 9,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 10,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 11,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 12,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 13,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 14,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 15,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 16,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 17,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 18,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 19,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 20,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 21,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 22,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 23,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 24,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 25,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 26,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 27,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 28,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   },
+   {
+    "round": 29,
+    "seats": 3,
+    "students_enrolled": 3,
+    "final_seats_value": 0,
+    "got_seat": 3
+   }
+  ],
+  "think_ms": 0.0
+ }
+]

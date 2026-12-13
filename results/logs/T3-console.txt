@@ -1,0 +1,5 @@
+{"rule": "A never double-registered", "mode": "unsafe", "clients": 16, "rounds": 30, "rounds_violated": 30, "max_copies_of_one_registration": 16, "think_ms": 0.0}
+{"rule": "A never double-registered", "mode": "safe", "clients": 16, "rounds": 30, "rounds_violated": 0, "max_copies_of_one_registration": 1, "think_ms": 0.0}
+{"rule": "B section never oversold", "mode": "unsafe", "clients": 16, "rounds": 30, "seats_per_section": 3, "rounds_oversold": 30, "max_enrolled": 16, "think_ms": 0.0}
+{"rule": "B section never oversold", "mode": "safe", "clients": 16, "rounds": 30, "seats_per_section": 3, "rounds_oversold": 0, "max_enrolled": 3, "think_ms": 0.0}
+log: /results/logs/T3-20261213-150756.json

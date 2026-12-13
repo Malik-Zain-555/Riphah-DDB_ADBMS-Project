@@ -1,0 +1,73 @@
+== T2 network partition | write concern w:1 | shard L | tag T2-w1-L-20261213-200357
+[20:03:58] primary to isolate: l1
+l1:27017     PRIMARY    health=1
+l2:27017     SECONDARY  health=1
+l3:27017     SECONDARY  health=1
+ Container t2-router Creating 
+ Container t2-router Created 
+[20:03:59] writers started (75 s)
+[20:04:09] >>> docker network disconnect riphah-net l1
+[20:04:22] during partition, l1 says:
+isWritablePrimary = false
+[20:04:25] majority side:
+l2:27017 isWritablePrimary = true
+l3:27017 isWritablePrimary = false
+[20:04:54] >>> docker network connect riphah-net l1   (isolated for 35 s)
+writer T2-w1-L-20261213-200357-local: attempts=18908 acknowledged=16853 errors=2055
+writer T2-w1-L-20261213-200357-router: attempts=36813 acknowledged=36813 errors=0
+[20:05:16] waiting 20 s for rollback / catch-up ...
+l1:27017     PRIMARY    health=1
+l2:27017     SECONDARY  health=1
+l3:27017     SECONDARY  health=1
+--- local writer (minority side, talks to the isolated primary)
+ Container riphah-cluster-bench-run-185292eb827f Creating 
+ Container riphah-cluster-bench-run-185292eb827f Created 
+  label                      T2 w:1 local
+  tag                        T2-w1-L-20261213-200357-local
+  attempts                   18908
+  acknowledged               16853
+  errors                     2055
+  stored                     4654
+  acknowledged_lost          12199
+  stored_not_acknowledged    0
+  longest_pause_s            55.122
+  pause_from_s               19.862
+  pause_to_s                 74.984
+  last_ack_s                 19.862
+  error_kinds                {'NotPrimaryError': 2055}
+  lost_examples              ['T2-w1-L-20261213-200357-local-0-002341', 'T2-w1-L-20261213-200357-local-0-002342', 'T2-w1-L-20261213-200357-local-0-002343']
+  before_fault               {'acknowledged': 4728, 'survived': 4654}
+  during_fault               {'acknowledged': 12125, 'survived': 0}
+  after_fault                {'acknowledged': 0, 'survived': 0}
+  fault_from_s               10.573
+  fault_to_s                 55.536
+--- router writer (majority side)
+ Container riphah-cluster-bench-run-c6f45695fdc6 Creating 
+ Container riphah-cluster-bench-run-c6f45695fdc6 Created 
+  label                      T2 w:1 router
+  tag                        T2-w1-L-20261213-200357-router
+  attempts                   36813
+  acknowledged               36813
+  errors                     0
+  stored                     36812
+  acknowledged_lost          1
+  stored_not_acknowledged    0
+  longest_pause_s            11.36
+  pause_from_s               9.674
+  pause_to_s                 21.034
+  last_ack_s                 75.003
+  error_kinds                {}
+  lost_examples              ['T2-w1-L-20261213-200357-router-1-002003']
+  before_fault               {'acknowledged': 3964, 'survived': 3963}
+  during_fault               {'acknowledged': 21194, 'survived': 21194}
+  after_fault                {'acknowledged': 11655, 'survived': 11655}
+  fault_from_s               9.742
+  fault_to_s                 54.705
+[20:05:39] rollback files on l1 (MongoDB keeps rolled-back documents here):
+/data/db/rollback:
+624240d7-4f65-4cfe-9559-b06508b821ea
+
+/data/db/rollback/624240d7-4f65-4cfe-9559-b06508b821ea:
+removed.2026-12-13T15-02-12.0.bson
+removed.2026-12-13T15-04-55.1.bson
+== log: /home/claude/riphah-ddb-mongo/results/logs/T2-w1-L-20261213-200357.txt

@@ -1,0 +1,145 @@
+================ 1. shards, zones and chunk placement ================
+shardM    rsM/m1:27017,m2:27017,m3:27017  zones: ["M"]
+shardL    rsL/l1:27017,l2:27017,l3:27017  zones: ["L"]
+shardF    rsF/f1:27017,f2:27017,f3:27017  zones: ["F"]
+shardRef  rsRef/ref-f:27017,ref-l:27017,ref-m:27017  zones: []
+riphah.enrollments  zone F {"campus":{"$minKey":1},"sid":{"$minKey":1}} -> {"campus":"L","sid":{"$minKey":1}}
+riphah.enrollments  zone L {"campus":"L","sid":{"$minKey":1}} -> {"campus":"M","sid":{"$minKey":1}}
+riphah.enrollments  zone M {"campus":"M","sid":{"$minKey":1}} -> {"campus":{"$maxKey":1},"sid":{"$maxKey":1}}
+riphah.students     zone F {"campus":{"$minKey":1},"_id":{"$minKey":1}} -> {"campus":"L","_id":{"$minKey":1}}
+riphah.students     zone L {"campus":"L","_id":{"$minKey":1}} -> {"campus":"M","_id":{"$minKey":1}}
+riphah.students     zone M {"campus":"M","_id":{"$minKey":1}} -> {"campus":{"$maxKey":1},"_id":{"$maxKey":1}}
+database riphah      primary shard: shardM
+database riphah_ref  primary shard: shardRef
+database riphah_hr   primary shard: shardM
+
+================ 2. getShardDistribution() ================
+---- riphah.students
+Shard shardM at rsM/m1:27017,m2:27017,m3:27017
+{
+  data: '1.46MiB',
+  docs: 15000,
+  chunks: 1,
+  'estimated data per chunk': '1.46MiB',
+  'estimated docs per chunk': 15000
+}
+---
+Shard shardF at rsF/f1:27017,f2:27017,f3:27017
+{
+  data: '599KiB',
+  docs: 6000,
+  chunks: 1,
+  'estimated data per chunk': '599KiB',
+  'estimated docs per chunk': 6000
+}
+---
+Shard shardL at rsL/l1:27017,l2:27017,l3:27017
+{
+  data: '899KiB',
+  docs: 9000,
+  chunks: 1,
+  'estimated data per chunk': '899KiB',
+  'estimated docs per chunk': 9000
+}
+---
+Totals
+{
+  data: '2.92MiB',
+  docs: 30000,
+  chunks: 3,
+  'Shard shardM': [
+    '49.98 % data',
+    '50 % docs in cluster',
+    '102B avg obj size on shard'
+  ],
+  'Shard shardF': [ '20 % data', '20 % docs in cluster', '102B avg obj size on shard' ],
+  'Shard shardL': [ '30 % data', '30 % docs in cluster', '102B avg obj size on shard' ]
+}
+---- riphah.enrollments
+Shard shardL at rsL/l1:27017,l2:27017,l3:27017
+{
+  data: '6.55MiB',
+  docs: 72000,
+  chunks: 1,
+  'estimated data per chunk': '6.55MiB',
+  'estimated docs per chunk': 72000
+}
+---
+Shard shardM at rsM/m1:27017,m2:27017,m3:27017
+{
+  data: '10.92MiB',
+  docs: 120000,
+  chunks: 1,
+  'estimated data per chunk': '10.92MiB',
+  'estimated docs per chunk': 120000
+}
+---
+Shard shardF at rsF/f1:27017,f2:27017,f3:27017
+{
+  data: '4.36MiB',
+  docs: 48000,
+  chunks: 1,
+  'estimated data per chunk': '4.36MiB',
+  'estimated docs per chunk': 48000
+}
+---
+Totals
+{
+  data: '21.84MiB',
+  docs: 240000,
+  chunks: 3,
+  'Shard shardL': [
+    '29.99 % data',
+    '30 % docs in cluster',
+    '95B avg obj size on shard'
+  ],
+  'Shard shardM': [
+    '49.99 % data',
+    '50 % docs in cluster',
+    '95B avg obj size on shard'
+  ],
+  'Shard shardF': [ '20 % data', '20 % docs in cluster', '95B avg obj size on shard' ]
+}
+
+================ 3. replication inside each shard: counts on every member ================
+m1:27017   PRIMARY   students = 15000  enrollments = 120000
+m2:27017   SECONDARY students = 15000  enrollments = 120000
+m3:27017   SECONDARY students = 15000  enrollments = 120000
+
+l1:27017   PRIMARY   students = 9000  enrollments = 72000
+l2:27017   SECONDARY students = 9000  enrollments = 72000
+l3:27017   SECONDARY students = 9000  enrollments = 72000
+
+f1:27017   PRIMARY   students = 6000  enrollments = 48000
+f2:27017   SECONDARY students = 6000  enrollments = 48000
+f3:27017   SECONDARY students = 6000  enrollments = 48000
+
+ref-m:27017 PRIMARY   courses = 900  faculty_public = 1200
+ref-l:27017 SECONDARY courses = 900  faculty_public = 1200
+ref-f:27017 SECONDARY courses = 900  faculty_public = 1200
+
+================ 4. routing: explain() through router-l ================
+using Lahore student sid = 7
+Q2  enrollments.find({campus:"L", sid})      stage: SINGLE_SHARD  shards: ["shardL"]  docsReturned: 8  totalDocsExamined: 8
+Q3  enrollments.find({cid:"L-017"})          stage: SHARD_MERGE   shards: ["shardF","shardM","shardL"]  docsReturned: 292  totalDocsExamined: 292
+                                             rows per shard: {"shardF":7,"shardM":11,"shardL":274}
+Q1  students.find({campus:"L", cgpa<2})      stage: SINGLE_SHARD  shards: ["shardL"]  docsReturned: 1823  totalDocsExamined: 9000
+Q6  students.find({status:"Active"})         stage: SHARD_MERGE   shards: ["shardF","shardL","shardM"]  docsReturned: 23980  totalDocsExamined: 30000
+                                             rows per shard: {"shardF":4779,"shardL":7145,"shardM":12056}
+Q4  faculty_public.find({dept:"CS"})         stage: SINGLE_SHARD  shards: ["shardRef"]  docsReturned: 120  totalDocsExamined: 120
+Registration write {campus:"L", sid,...}         stage: SHARD_WRITE   shards: ["shardL"]
+
+================ 5. where do salary / bank_account exist? (direct to every data node) ================
+m1:27017     docs with salary:  1200 riphah_hr.faculty_payroll
+m2:27017     docs with salary:  1200 riphah_hr.faculty_payroll
+m3:27017     docs with salary:  1200 riphah_hr.faculty_payroll
+l1:27017     docs with salary:     0 
+l2:27017     docs with salary:     0 
+l3:27017     docs with salary:     0 
+f1:27017     docs with salary:     0 
+f2:27017     docs with salary:     0 
+f3:27017     docs with salary:     0 
+ref-m:27017  docs with salary:     0 
+ref-l:27017  docs with salary:     0 
+ref-f:27017  docs with salary:     0 
+== written to /home/claude/riphah-ddb-mongo/results/logs/d2_evidence.txt
