@@ -19,7 +19,7 @@ echo "== T2 network partition | write concern w:$W | shard $SHARD | tag $TAG"
 P=$(primary_of "$SHARD"); echo "[$(now)] primary to isolate: $P"; rs_states "$SHARD"
 docker rm -f t2-local t2-router >/dev/null 2>&1
 
-docker run -d --name t2-local --network "container:$P" -v "$ROOT/results:/results" riphah-bench \
+docker run -d --name t2-local --network "container:$P" -v "$HOSTROOT/results:/results" riphah-bench \
   python3 -u writer.py --uri "mongodb://localhost:27017/?directConnection=true" --campus "$SHARD" \
   --tag "$TAG-local" --w "$W" --duration 75 --threads 2 --log "/results/logs/$TAG-local.csv" >/dev/null
 docker compose run -d --name t2-router bench python3 -u writer.py --uri "mongodb://$ROUTER:27017" \

@@ -1,6 +1,11 @@
 # Shared helpers for the test scripts. Source it:  . "$(dirname "$0")/lib.sh"
 set -u
+# Windows (Git Bash / MSYS2): stop bash from rewriting container paths such as /results/logs
+# into C:/Program Files/Git/results/logs before they reach docker.
+export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# host path in a form docker understands (C:/Users/... on Windows, unchanged on Linux/macOS)
+if command -v cygpath >/dev/null 2>&1; then HOSTROOT="$(cygpath -m "$ROOT")"; else HOSTROOT="$ROOT"; fi
 cd "$ROOT/cluster"
 LOGDIR="$ROOT/results/logs"; mkdir -p "$LOGDIR"
 NET=riphah-net

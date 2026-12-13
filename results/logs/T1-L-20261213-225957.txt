@@ -1,0 +1,46 @@
+== T1 primary failure | shard L | tag T1-L-20261213-225957
+[22:59:58] replica set before:
+l1:27017     PRIMARY    health=1
+l2:27017     SECONDARY  health=1
+l3:27017     SECONDARY  health=1
+[23:00:02] current primary of shard L: l1
+ Container t1-writer Creating 
+ Container t1-writer Created 
+[23:00:04] writer started (60 s, through router-l)
+[23:00:19] >>> docker compose kill l1
+ Container l1 Killing 
+ Container l1 Killed 
+[23:00:31] new primary elected: l2
+writer T1-L-20261213-225957: attempts=12263 acknowledged=12259 errors=4
+[23:01:06] replica set with l1 down:
+l1:27017     (not reachable/healthy) health=0
+l2:27017     PRIMARY    health=1
+l3:27017     SECONDARY  health=1
+[23:01:09] verifying acknowledged vs stored (killed node still down):
+ Container riphah-cluster-bench-run-c79398471e12 Creating 
+ Container riphah-cluster-bench-run-c79398471e12 Created 
+  label                      T1 shard L
+  tag                        T1-L-20261213-225957
+  attempts                   12263
+  acknowledged               12259
+  errors                     4
+  stored                     12263
+  acknowledged_lost          0
+  stored_not_acknowledged    4
+  longest_pause_s            20.761
+  pause_from_s               15.672
+  pause_to_s                 36.432
+  last_ack_s                 60.005
+  error_kinds                {'NetworkTimeout': 4}
+  lost_examples              []
+[23:01:18] restarting l1 and waiting for it to rejoin ...
+ Container l1 Starting 
+ Container l1 Started 
+l1:27017     PRIMARY    health=1
+l2:27017     SECONDARY  health=1
+l3:27017     SECONDARY  health=1
+[23:01:46] document count for this test on every member (proves the restarted node caught up):
+  l1  12263
+  l2  12263
+  l3  12263
+== log: /c/Users/ZIKAKITO/Downloads/ADBMS/riphah-ddb-mongo/results/logs/T1-L-20261213-225957.txt

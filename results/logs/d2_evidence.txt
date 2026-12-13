@@ -56,6 +56,15 @@ Totals
   'Shard shardL': [ '30 % data', '30 % docs in cluster', '102B avg obj size on shard' ]
 }
 ---- riphah.enrollments
+Shard shardF at rsF/f1:27017,f2:27017,f3:27017
+{
+  data: '4.36MiB',
+  docs: 48000,
+  chunks: 1,
+  'estimated data per chunk': '4.36MiB',
+  'estimated docs per chunk': 48000
+}
+---
 Shard shardL at rsL/l1:27017,l2:27017,l3:27017
 {
   data: '6.55MiB',
@@ -74,20 +83,12 @@ Shard shardM at rsM/m1:27017,m2:27017,m3:27017
   'estimated docs per chunk': 120000
 }
 ---
-Shard shardF at rsF/f1:27017,f2:27017,f3:27017
-{
-  data: '4.36MiB',
-  docs: 48000,
-  chunks: 1,
-  'estimated data per chunk': '4.36MiB',
-  'estimated docs per chunk': 48000
-}
----
 Totals
 {
   data: '21.84MiB',
   docs: 240000,
   chunks: 3,
+  'Shard shardF': [ '20 % data', '20 % docs in cluster', '95B avg obj size on shard' ],
   'Shard shardL': [
     '29.99 % data',
     '30 % docs in cluster',
@@ -97,8 +98,7 @@ Totals
     '49.99 % data',
     '50 % docs in cluster',
     '95B avg obj size on shard'
-  ],
-  'Shard shardF': [ '20 % data', '20 % docs in cluster', '95B avg obj size on shard' ]
+  ]
 }
 
 ================ 3. replication inside each shard: counts on every member ================
@@ -121,13 +121,13 @@ ref-f:27017 SECONDARY courses = 900  faculty_public = 1200
 ================ 4. routing: explain() through router-l ================
 using Lahore student sid = 7
 Q2  enrollments.find({campus:"L", sid})      stage: SINGLE_SHARD  shards: ["shardL"]  docsReturned: 8  totalDocsExamined: 8
-Q3  enrollments.find({cid:"L-017"})          stage: SHARD_MERGE   shards: ["shardF","shardM","shardL"]  docsReturned: 292  totalDocsExamined: 292
-                                             rows per shard: {"shardF":7,"shardM":11,"shardL":274}
+Q3  enrollments.find({cid:"L-017"})          stage: SHARD_MERGE   shards: ["shardF","shardL","shardM"]  docsReturned: 292  totalDocsExamined: 292
+                                             rows per shard: {"shardF":7,"shardL":274,"shardM":11}
 Q1  students.find({campus:"L", cgpa<2})      stage: SINGLE_SHARD  shards: ["shardL"]  docsReturned: 1823  totalDocsExamined: 9000
 Q6  students.find({status:"Active"})         stage: SHARD_MERGE   shards: ["shardF","shardL","shardM"]  docsReturned: 23980  totalDocsExamined: 30000
                                              rows per shard: {"shardF":4779,"shardL":7145,"shardM":12056}
 Q4  faculty_public.find({dept:"CS"})         stage: SINGLE_SHARD  shards: ["shardRef"]  docsReturned: 120  totalDocsExamined: 120
-Registration write {campus:"L", sid,...}         stage: SHARD_WRITE   shards: ["shardL"]
+REG insert/update {campus:"L", sid, ...}     stage: SHARD_WRITE   shards: ["shardL"]
 
 ================ 5. where do salary / bank_account exist? (direct to every data node) ================
 m1:27017     docs with salary:  1200 riphah_hr.faculty_payroll
@@ -142,4 +142,4 @@ f3:27017     docs with salary:     0
 ref-m:27017  docs with salary:     0 
 ref-l:27017  docs with salary:     0 
 ref-f:27017  docs with salary:     0 
-== written to /home/claude/riphah-ddb-mongo/results/logs/d2_evidence.txt
+== written to /c/Users/ZIKAKITO/Downloads/ADBMS/riphah-ddb-mongo/results/logs/d2_evidence.txt
